@@ -1,0 +1,9 @@
+[project]
+name = "FootyLab"
+version = "0.1.0"
+requires-python = ">=3.13.18"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
