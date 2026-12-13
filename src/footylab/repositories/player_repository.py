@@ -1,14 +1,16 @@
+from uuid import UUID
+
 from footylab.models.player import Player
-from uuid import UUID, uuid4
 
 
 class PlayerRepository:
     def __init__(self):
         self._players: list[Player] = []
 
-    def add(self, player: Player):
-        if any(existing._id == player.id for existing in self._players):
+    def add(self, player: Player) -> None:
+        if any(existing.id == player.id for existing in self._players):
             raise ValueError("Player with the same ID already exists")
+
         self._players.append(player)
 
     def get_all_players(self) -> list[Player]:
@@ -39,19 +41,16 @@ class PlayerRepository:
         for player in self._players:
             if player.id == player_id:
                 return player
+
         return None
 
-    def get_player_by_club(self, club_name: str) -> list[Player]:
-        return [
-            player
-            for player in self._players
-            if player.club.casefold() == club_name.casefold()
-            and player._club is not None
-        ]
+    def get_players_by_team(self, team_id: UUID) -> list[Player]:
+        return [player for player in self._players if player.team_id == team_id]
 
-    def remove(self, player: Player) -> bool:
-        if any(existing._id == player.id for existing in self._players):
-            self._players.remove(player)
-            return True
-        else:
-            return False
+    def remove(self, player_id: UUID) -> bool:
+        for player in self._players:
+            if player.id == player_id:
+                self._players.remove(player)
+                return True
+
+        return False
