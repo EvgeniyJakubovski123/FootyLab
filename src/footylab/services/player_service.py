@@ -1,11 +1,10 @@
 from footylab.repositories.player_repository import PlayerRepository
 from footylab.storage.json_storage import JsonStorage
 from footylab.models.player import Player
-from uuid import UUID, uuid4
 
 
 class PlayerService:
-    def __init__(self, repository: PlayerRepository, storage: JsonStorage):
+    def __init__(self, repository: PlayerRepository, storage: JsonStorage[Player]):
         self.repository = repository
         self.storage = storage
 
@@ -37,8 +36,8 @@ class PlayerService:
     def get_player_by_position(self, position: str) -> list[Player]:
         return self.repository.get_player_by_position(position)
 
-    def get_player_by_club(self, club_name: str) -> list[Player]:
-        return self.repository.get_player_by_club(club_name)
+    def get_player_by_team(self, team_id: str) -> list[Player]:
+        return self.repository.get_player_by_club(team_id)
 
     def get_player_by_nationality(self, nationality: str) -> list[Player]:
         return self.repository.get_player_by_nationality(nationality)
