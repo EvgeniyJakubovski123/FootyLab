@@ -1,6 +1,7 @@
 from footylab.repositories.player_repository import PlayerRepository
 from footylab.storage.json_storage import JsonStorage
 from footylab.models.player import Player
+from uuid import UUID
 
 
 class PlayerService:
@@ -37,7 +38,7 @@ class PlayerService:
         return self.repository.get_player_by_position(position)
 
     def get_player_by_team(self, team_id: str) -> list[Player]:
-        return self.repository.get_player_by_club(team_id)
+        return self.repository.get_player_by_team(team_id)
 
     def get_player_by_nationality(self, nationality: str) -> list[Player]:
         return self.repository.get_player_by_nationality(nationality)

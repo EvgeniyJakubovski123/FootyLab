@@ -115,3 +115,12 @@ class Player:
             "age": self._age,
             "team_id": str(self._team_id) if self._team_id is not None else None,
         }
+
+    def change_team(self, team_id: UUID | None) -> None:
+        if team_id is not None and not isinstance(team_id, UUID):
+            raise TypeError("team_id must be a UUID or None")
+
+        if self._team_id == team_id:
+            raise ValueError("Player already has this team assignment")
+
+        self._team_id = team_id

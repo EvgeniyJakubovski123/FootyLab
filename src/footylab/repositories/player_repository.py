@@ -37,7 +37,7 @@ class PlayerRepository:
             if player.nationality.casefold() == nationality.casefold()
         ]
 
-    def get_player_by_id(self, player_id: UUID) -> Player | None:
+    def get_player_by_id(self, player_id: UUID):
         for player in self._players:
             if player.id == player_id:
                 return player
