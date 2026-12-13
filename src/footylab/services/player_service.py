@@ -26,7 +26,7 @@ class PlayerService:
         removed = self.repository.remove(player_id)
         if removed:
             self.save_players()
-        return False
+        return removed
 
     def get_player_by_id(self, player_id: UUID) -> Player | None:
         return self.repository.get_player_by_id(player_id)

@@ -14,7 +14,7 @@ class PlayerRepository:
     def get_all_players(self) -> list[Player]:
         return self._players.copy()
 
-    def get_player_by_name(self, name: str) -> Player:
+    def get_player_by_name(self, name: str) -> list[Player]:
         return [
             player
             for player in self._players
@@ -39,17 +39,19 @@ class PlayerRepository:
         for player in self._players:
             if player.id == player_id:
                 return player
-            return None
+        return None
 
     def get_player_by_club(self, club_name: str) -> list[Player]:
         return [
             player
             for player in self._players
             if player.club.casefold() == club_name.casefold()
+            and player._club is not None
         ]
 
-    def remove(self, player: Player) -> None:
+    def remove(self, player: Player) -> bool:
         if any(existing._id == player.id for existing in self._players):
             self._players.remove(player)
+            return True
         else:
-            raise ValueError("Player not found")
+            return False
