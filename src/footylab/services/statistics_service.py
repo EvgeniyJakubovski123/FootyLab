@@ -1,6 +1,9 @@
 from dataclasses import dataclass
 from uuid import UUID
 
+from footylab.models.player import Player
+from footylab.models.team import Team
+
 from footylab.models.match import Goal, Card, CardType, MatchStatus
 from footylab.services.match_service import MatchService
 
@@ -92,3 +95,45 @@ class StatisticsService:
                 stats.losses += 1
 
         return stats
+
+    def get_league_standings(
+        self, teams: list[Team]
+    ) -> list[tuple[Team, TeamStatistics]]:
+
+        standings = [(team, self.get_team_statistics(team.id)) for team in teams]
+
+        standings.sort(
+            key=lambda item: (
+                -item[1].points,
+                -item[1].goal_difference,
+                -item[1].goals_scored,
+                item[0].name.casefold(),
+            )
+        )
+
+        return standings
+
+    def get_top_scorers(
+        self,
+        players: list[Player],
+        limit: int = 10,
+    ) -> list[tuple[Player, PlayerStatistics]]:
+
+        if limit <= 0:
+            raise ValueError("Limit must be positive")
+
+        scorers = [
+            (player, self.get_player_statistics(player.id)) for player in players
+        ]
+
+        scorers = [(player, stats) for player, stats in scorers if stats.goals > 0]
+
+        scorers.sort(
+            key=lambda item: (
+                -item[1].goals,
+                -item[1].assists,
+                item[0].name.casefold(),
+            )
+        )
+
+        return scorers[:limit]
