@@ -37,8 +37,8 @@ class PlayerService:
     def get_player_by_position(self, position: str) -> list[Player]:
         return self.repository.get_player_by_position(position)
 
-    def get_player_by_team(self, team_id: str) -> list[Player]:
-        return self.repository.get_player_by_team(team_id)
+    def get_players_by_team(self, team_id: UUID) -> list[Player]:
+        return self.repository.get_players_by_team(team_id)
 
     def get_player_by_nationality(self, nationality: str) -> list[Player]:
         return self.repository.get_player_by_nationality(nationality)
