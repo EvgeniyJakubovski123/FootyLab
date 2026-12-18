@@ -1,22 +1,36 @@
-from footylab.repositories.team_repository import TeamRepository
-from footylab.storage.json_storage import JsonStorage
+from uuid import UUID
+
 from footylab.models.team import Team
-from uuid import UUID, uuid4
+from footylab.repositories.team_repository_protocol import (
+    TeamRepositoryProtocol,
+)
+from footylab.storage.json_storage import JsonStorage
 
 
 class TeamService:
-    def __init__(self, repository: TeamRepository, storage: JsonStorage[Team]):
+    def __init__(
+        self,
+        repository: TeamRepositoryProtocol,
+        storage: JsonStorage[Team] | None = None,
+    ):
         self._repository = repository
         self._storage = storage
 
     def load(self) -> None:
-        data = self._storage.load()
-        for team in data:
+        if self._storage is None:
+            return
+
+        teams = self._storage.load()
+
+        for team in teams:
             self._repository.add_team(team)
 
-    def save_teams(self):
-        data = self._repository.get_all_teams()
-        self._storage.save(data)
+    def save_teams(self) -> None:
+        if self._storage is None:
+            return
+
+        teams = self._repository.get_all_teams()
+        self._storage.save(teams)
 
     def add_team(self, team: Team) -> None:
         self._repository.add_team(team)
@@ -30,14 +44,14 @@ class TeamService:
 
         return removed
 
-    def get_team_by_id(self, team_id: UUID):
+    def get_team_by_id(self, team_id: UUID) -> Team | None:
         return self._repository.get_team_by_id(team_id)
 
-    def get_team_by_name(self, name: str):
+    def get_team_by_name(self, name: str) -> Team | None:
         return self._repository.get_team_by_name(name)
 
-    def get_teams_by_country(self, country):
+    def get_teams_by_country(self, country: str) -> list[Team]:
         return self._repository.get_teams_by_country(country)
 
-    def get_all_teams(self):
+    def get_all_teams(self) -> list[Team]:
         return self._repository.get_all_teams()
