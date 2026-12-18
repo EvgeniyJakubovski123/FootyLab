@@ -1,7 +1,20 @@
 [project]
 name = "FootyLab"
 version = "0.1.0"
-requires-python = ">=3.13.18"
+requires-python = ">=3.13"
+
+dependencies = [
+    "sqlalchemy>=2.0,<3",
+    "psycopg[binary]>=3.2,<4",
+    "alembic>=1.14,<2",
+    "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0",
+    "black",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

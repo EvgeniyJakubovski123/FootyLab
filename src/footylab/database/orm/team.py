@@ -18,7 +18,7 @@ class TeamORM(Base):
     external_id: Mapped[int | None] = mapped_column(unique=True)
     id: Mapped[UUID] = mapped_column(
         primary_key=True,
-        nullable=True,
+        default=uuid4,
     )
 
     name: Mapped[str] = mapped_column(
