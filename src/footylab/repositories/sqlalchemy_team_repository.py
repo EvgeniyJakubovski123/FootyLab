@@ -15,6 +15,7 @@ class SQLAlchemyTeamRepository:
     def _to_domain(team: TeamORM) -> Team:
         return Team(
             team_id=team.id,
+            external_id=team.external_id,
             name=team.name,
             country=team.country,
             city=team.city,
@@ -26,6 +27,7 @@ class SQLAlchemyTeamRepository:
     def _to_orm(team: Team) -> TeamORM:
         return TeamORM(
             id=team.id,
+            external_id=team.external_id,
             name=team.name,
             country=team.country,
             city=team.city,
@@ -91,3 +93,16 @@ class SQLAlchemyTeamRepository:
         self._session.flush()
 
         return True
+
+    def get_team_by_external_id(
+        self,
+        external_id: int,
+    ) -> Team | None:
+        statement = select(TeamORM).where(TeamORM.external_id == external_id)
+
+        team = self._session.scalars(statement).one_or_none()
+
+        if team is None:
+            return None
+
+        return self._to_domain(team)

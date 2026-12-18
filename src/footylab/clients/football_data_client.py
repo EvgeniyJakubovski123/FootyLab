@@ -1,9 +1,9 @@
-from urllib import response
-
 import httpx
-from footylab.schemas.team_schema import TeamSchema, TeamsResponseSchema
 
-from FootyLab.src.footylab.models.team import Team
+from footylab.schemas.team_schema import (
+    TeamSchema,
+    TeamsResponseSchema,
+)
 
 
 class FootballDataClient:

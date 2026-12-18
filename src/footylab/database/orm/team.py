@@ -31,16 +31,16 @@ class TeamORM(Base):
         nullable=False,
     )
 
-    city: Mapped[str] = mapped_column(
+    city: Mapped[str | None] = mapped_column(
         String(100),
-        nullable=False,
+        nullable=True,
     )
 
-    founded_year: Mapped[int] = mapped_column(
-        nullable=False,
+    founded_year: Mapped[int | None] = mapped_column(
+        nullable=True,
     )
 
-    stadium: Mapped[str] = mapped_column(
+    stadium: Mapped[str | None] = mapped_column(
         String(150),
-        nullable=False,
+        nullable=True,
     )

@@ -10,11 +10,11 @@ class TeamSchema(BaseModel):
     name: str = Field(min_length=1)
     founded: int | None = Field(default=None, gt=0)
     venue: str | None = None
-    adress: str | None = None
+    address: str | None = None
     crest: str | None = None
     website: str | None = None
     area: AreaSchema
 
 
-class TeamsResponceSchema(BaseModel):
+class TeamsResponseSchema(BaseModel):
     teams: list[TeamSchema]
